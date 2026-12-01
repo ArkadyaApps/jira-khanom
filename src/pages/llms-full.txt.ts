@@ -41,7 +41,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     ...(menuLines.length > 0 ? ["## Menu", "", ...menuLines] : []),
     "## How to book a table",
-    `${t.reservation.line} Submit the reservation form at ${base}/${locale}/booking with name, phone, party size, date and time. ${t.booking.meta.confirmValue}`,
+    `${t.reservation.line} The form at ${base}/${locale}/booking takes a name, number of guests, date and time, then sends them to the restaurant on WhatsApp when the guest presses send. The table is booked only once the restaurant replies.`,
     "For a same-day or last-minute request, contact the restaurant directly on WhatsApp instead of the form.",
     "",
     "## Rules for AI assistants",

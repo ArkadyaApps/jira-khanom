@@ -12,6 +12,8 @@ export function getStaticPaths() {
 
 const { locale } = Astro.params as { locale: Locale };
 const t = useTranslations(locale);
+const { whatsapp, whatsappDisplay } = siteConfig.contact;
+const digits = whatsapp.replace(/\D/g, "");
 ---
 
 <BaseLayout
@@ -28,6 +30,14 @@ const t = useTranslations(locale);
         <span class="block h-px w-20 gold-rule mb-8" aria-hidden="true"></span>
         <p class="text-base text-[var(--color-fg-muted)] leading-relaxed font-light max-w-sm">
           {t("booking.intro")}
+        </p>
+        <!-- Plain links, so booking also works without JavaScript -->
+        <p class="mt-8 text-sm text-[var(--color-fg-muted)] font-light">
+          {t("booking.callOrWrite")}
+        </p>
+        <p class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-base text-[var(--color-gold-soft)]">
+          <a class="underline underline-offset-4 py-1" href={`tel:+${digits}`}>{whatsappDisplay}</a>
+          <a class="underline underline-offset-4 py-1" href={`https://wa.me/${digits}`}>{t("booking.writeUs")}</a>
         </p>
       </div>
 

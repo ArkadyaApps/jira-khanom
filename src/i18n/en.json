@@ -52,37 +52,29 @@
   },
   "booking": {
     "title": "Reserve a table",
-    "intro": "We confirm every booking by WhatsApp.",
-    "meta": {
-      "title": "Reservation note",
-      "serviceLabel": "Service",
-      "serviceValue": "Tue - Sun",
-      "confirmLabel": "Confirmation",
-      "confirmValue": "Replied on WhatsApp.",
-      "directLabel": "Last-minute?",
-      "directValue": "Reach us directly on WhatsApp."
-    },
+    "intro": "Fill in the details and send them to us on WhatsApp. Your table is booked once we reply.",
     "name": "Your name",
-    "phone": "Phone (with country code)",
-    "email": "Email (optional)",
     "partySize": "Number of guests",
     "date": "Date",
     "time": "Time",
     "notes": "Anything we should know?",
-    "submit": "Request reservation",
-    "submitting": "Sending…",
-    "successTitle": "Thank you.",
-    "successBody": "Your request is in. We'll confirm by WhatsApp shortly.",
-    "errorTitle": "Something went wrong.",
-    "errorBody": "Please try again, or message us directly on WhatsApp."
+    "submit": "Send on WhatsApp",
+    "successTitle": "Almost done.",
+    "successBody": "Press send in WhatsApp. Your table is booked once we reply.",
+    "openAgain": "Open WhatsApp again",
+    "edit": "Change details",
+    "callOrWrite": "Prefer to call or write to us directly?",
+    "writeUs": "Message us on WhatsApp"
   },
   "validation": {
     "name": "Please enter your name.",
-    "phone": "Please enter a valid phone number.",
-    "email": "Please enter a valid email.",
     "partySize": "Party size must be between 1 and 20.",
     "date": "Please choose a date.",
-    "time": "Please choose a time."
+    "pastDate": "Please choose today or a later day.",
+    "closedDay": "We are closed that day. Please choose another day.",
+    "noTimesLeft": "No times left today. Please choose another day.",
+    "time": "Please choose a time.",
+    "notes": "Please keep this under 500 characters."
   },
   "contact": {
     "title": "Find us",

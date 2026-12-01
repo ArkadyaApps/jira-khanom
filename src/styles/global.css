@@ -170,6 +170,10 @@
     border-color: var(--color-gold);
     background: oklch(from var(--color-bg-2) l c h / 0.85);
   }
+  /* Native date and select controls draw light icons on this dark theme. */
+  [data-theme="baroque-dark"] .field-input {
+    color-scheme: dark;
+  }
   .field-input::placeholder {
     color: var(--color-fg-subtle);
   }

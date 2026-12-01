@@ -1,6 +1,6 @@
-// Serves the built site for Playwright with a fresh local D1 database.
-// Never touches the production database: everything runs with --local.
-import { execFileSync, spawn } from "node:child_process";
+// Serves the built site for Playwright. Everything stays local: any database
+// state goes to a throwaway folder, never to the production database.
+import { spawn } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -11,12 +11,6 @@ const state = mkdtempSync(join(tmpdir(), "jira-e2e-"));
 const require = createRequire(import.meta.url);
 const wrangler = join(dirname(require.resolve("wrangler/package.json")), "bin", "wrangler.js");
 const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
-
-execFileSync(
-  process.execPath,
-  [wrangler, "d1", "migrations", "apply", "jira-khanom-db", "--local", "--persist-to", state],
-  { stdio: "inherit", env },
-);
 
 const server = spawn(
   process.execPath,

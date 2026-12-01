@@ -6,8 +6,6 @@ type Runtime = import("@astrojs/cloudflare").Runtime<Env>;
 interface Env {
   DB: D1Database;
   WHATSAPP_TO: string;
-  META_WA_TOKEN: string;
-  META_WA_PHONE_ID: string;
   RESTAURANT_NAME: string;
   RESTAURANT_TIMEZONE: string;
 }
