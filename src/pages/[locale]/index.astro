@@ -86,7 +86,13 @@ const t = useTranslations(locale);
           </a>
         </div>
 
-        <div class="reel-track" data-reel>
+        <div
+          class="reel-track"
+          data-reel
+          role="region"
+          aria-label={t("menu.title")}
+          tabindex="0"
+        >
           {siteConfig.images.menu.map((src, i) => (
             <div class="reel-card">
               <div class="reel-card-frame">

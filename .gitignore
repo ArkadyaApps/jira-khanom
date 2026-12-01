@@ -15,3 +15,10 @@ package-lock.json
 # deploy, not hand-maintained.
 public/images/og.png
 public/videos/hero.mp4
+
+# Playwright output
+test-results/
+playwright-report/
+
+# Local handover notes (this repository is public)
+MEMORY.HTML

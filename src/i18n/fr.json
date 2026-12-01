@@ -35,7 +35,9 @@
     "openSubline": "Open tonight",
     "openingTonight": "Opening tonight",
     "openingSubline": "See hours below",
-    "closedSubline": "See the week below"
+    "closedSubline": "See the week below",
+    "opensToday": "Ouvre aujourd'hui",
+    "closedNow": "Fermé actuellement"
   },
   "reservation": {
     "line": "Reserve your table.",

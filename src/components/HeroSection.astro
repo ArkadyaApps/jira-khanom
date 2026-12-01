@@ -9,12 +9,13 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 
-const fmt = new Intl.DateTimeFormat("en-US", {
-  weekday: "long",
-  timeZone: siteConfig.timezone,
-});
-const todayName = fmt.format(new Date()).toLowerCase() as keyof typeof siteConfig.hours;
-const isClosedToday = siteConfig.hours[todayName] === null;
+// [label, detail] per state, chosen in the browser by open-status-dom.ts
+const statusTexts = {
+  "closed-day": [t("hours.closedLabel"), t("hours.closedSubline")],
+  "before-open": [t("hours.opensToday"), "{hours}"],
+  open: [t("hours.openNow"), t("hours.openSubline")],
+  "after-close": [t("hours.closedNow"), t("hours.closedSubline")],
+};
 ---
 
 <section
@@ -143,26 +144,13 @@ const isClosedToday = siteConfig.hours[todayName] === null;
     <!-- live status pill -->
     <div class="flex justify-center mb-8 hero-fade" style="--d:0ms;">
       <span
-        class:list={[
-          "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border text-[0.66rem] uppercase tracking-[0.28em] backdrop-blur-sm",
-          isClosedToday
-            ? "border-white/20 text-white/70 bg-[oklch(0.13_0.018_25/0.55)]"
-            : "border-[var(--color-gold-deep)] text-[var(--color-gold-soft)] bg-[oklch(0.18_0.04_25/0.5)]",
-        ]}
+        class="status-pill invisible inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border text-[0.66rem] uppercase tracking-[0.28em] backdrop-blur-sm"
+        data-open-status={JSON.stringify(statusTexts)}
       >
-        <span
-          class:list={[
-            "h-1.5 w-1.5 rounded-full",
-            isClosedToday
-              ? "bg-white/50"
-              : "bg-[var(--color-gold)] hero-pulse",
-          ]}
-          aria-hidden="true"></span>
-        {isClosedToday ? t("hours.closedLabel") : t("hours.openNow")}
+        <span class="status-dot h-1.5 w-1.5 rounded-full" aria-hidden="true"></span>
+        <span data-status-label>&nbsp;</span>
         <span class="opacity-60">·</span>
-        <span class="opacity-80 normal-case tracking-[0.22em]">
-          {isClosedToday ? t("hours.closedSubline") : t("hours.openSubline")}
-        </span>
+        <span class="opacity-80 normal-case tracking-[0.22em]" data-status-detail></span>
       </span>
     </div>
 
@@ -200,7 +188,6 @@ const isClosedToday = siteConfig.hours[todayName] === null;
   <a
     href="#about"
     class="absolute bottom-4 left-1/2 -translate-x-1/2 text-[0.6rem] uppercase tracking-[0.32em] text-[var(--color-fg-subtle)] hover:text-[var(--color-gold)] transition-colors flex flex-col items-center gap-2"
-    aria-label="Scroll"
   >
     <span>{t("hero.tonight")}</span>
     <span class="h-8 w-px bg-gradient-to-b from-[var(--color-gold-deep)] to-transparent"
@@ -234,7 +221,26 @@ const isClosedToday = siteConfig.hours[todayName] === null;
       box-shadow: 0 0 0 4px oklch(0.79 0.115 80 / 0);
     }
   }
-  .hero-pulse {
+  /* Status pill: muted when closed, gold on an opening day, pulsing when open. */
+  .status-pill {
+    border-color: rgb(255 255 255 / 0.2);
+    color: rgb(255 255 255 / 0.7);
+    background: oklch(0.13 0.018 25 / 0.55);
+  }
+  .status-pill[data-state="open"],
+  .status-pill[data-state="before-open"] {
+    border-color: var(--color-gold-deep);
+    color: var(--color-gold-soft);
+    background: oklch(0.18 0.04 25 / 0.5);
+  }
+  .status-dot {
+    background: rgb(255 255 255 / 0.5);
+  }
+  .status-pill[data-state="before-open"] .status-dot {
+    background: var(--color-gold);
+  }
+  .status-pill[data-state="open"] .status-dot {
+    background: var(--color-gold);
     animation: hero-pulse 2.4s ease-in-out infinite;
   }
 
@@ -244,7 +250,7 @@ const isClosedToday = siteConfig.hours[todayName] === null;
       animation: none;
       transform: none;
     }
-    .hero-pulse {
+    .status-pill[data-state="open"] .status-dot {
       animation: none;
     }
   }

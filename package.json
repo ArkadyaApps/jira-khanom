@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "test:e2e": "astro build && playwright test",
     "generate:og": "tsx scripts/generate-og-image.ts",
     "generate:hero": "tsx scripts/generate-hero-video.ts"
   },
@@ -26,7 +27,9 @@
     "zod": "^3.24.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@cloudflare/workers-types": "^4.20250515.0",
+    "@playwright/test": "^1.65.1",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "drizzle-kit": "^0.30.6",

@@ -18,10 +18,13 @@ const dayKeys = [
   "sunday",
 ] as const;
 
-const tz = siteConfig.timezone;
-const fmt = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: tz });
-const todayName = fmt.format(new Date()).toLowerCase() as (typeof dayKeys)[number];
-const todaySlot = siteConfig.hours[todayName];
+// [label, detail] per state, chosen in the browser by open-status-dom.ts
+const statusTexts = {
+  "closed-day": [t("hours.closedLabel"), t("hours.closedSubline")],
+  "before-open": [t("hours.openLabel"), "{hours}"],
+  open: [t("hours.openLabel"), "{hours}"],
+  "after-close": [t("hours.closedNow"), t("hours.closedSubline")],
+};
 ---
 
 <section class="container-narrow py-12 md:py-20" id="hours">
@@ -29,12 +32,18 @@ const todaySlot = siteConfig.hours[todayName];
     <!-- Today, in large display type -->
     <div class="md:col-span-5 md:sticky md:top-32 reveal">
       <p class="eyebrow mb-5">{t("hours.title")}</p>
-      <p class="display italic text-[var(--color-gold-soft)] leading-[0.92]" style="font-size:clamp(2.6rem,6.5vw,5rem);">
-        {todaySlot ? t("hours.openLabel") : t("hours.closedLabel")}
-      </p>
-      <p class="mt-4 text-2xl text-[var(--color-fg-muted)] font-light">
-        {todaySlot ? `${todaySlot.open} – ${todaySlot.close}` : t("hours.closedSubline")}
-      </p>
+      <div class="invisible" data-open-status={JSON.stringify(statusTexts)}>
+        <p
+          class="display italic text-[var(--color-gold-soft)] leading-[0.92]"
+          style="font-size:clamp(2.6rem,6.5vw,5rem);"
+          data-status-label
+        >
+          &nbsp;
+        </p>
+        <p class="mt-4 text-2xl text-[var(--color-fg-muted)] font-light" data-status-detail>
+          &nbsp;
+        </p>
+      </div>
     </div>
 
     <!-- Full week, compact -->
@@ -43,25 +52,16 @@ const todaySlot = siteConfig.hours[todayName];
         {
           dayKeys.map((day, i) => {
             const slot = siteConfig.hours[day];
-            const isToday = day === todayName;
             return (
               <li
                 class={`flex items-baseline justify-between py-3 ${i < dayKeys.length - 1 ? "border-b border-[var(--color-line)]" : ""}`}
+                data-day={day}
+                data-open={slot ? "" : undefined}
               >
-                <span
-                  class="text-sm tracking-[0.2em] uppercase font-light"
-                  style={isToday ? "color:var(--color-gold);font-weight:500;" : "color:var(--color-fg-muted);"}
-                >
+                <span class="day-name text-sm tracking-[0.2em] uppercase font-light">
                   {t(`hours.${day}`)}
                 </span>
-                <span
-                  class="font-display italic text-xl"
-                  style={isToday
-                    ? slot
-                      ? "color:var(--color-gold-soft)"
-                      : "color:var(--color-fg-muted)"
-                    : "color:var(--color-fg-muted)"}
-                >
+                <span class="day-hours font-display italic text-xl">
                   {slot ? `${slot.open} – ${slot.close}` : t("hours.closed")}
                 </span>
               </li>
@@ -72,3 +72,17 @@ const todaySlot = siteConfig.hours[todayName];
     </div>
   </div>
 </section>
+
+<style>
+  .day-name,
+  .day-hours {
+    color: var(--color-fg-muted);
+  }
+  li[aria-current="date"] .day-name {
+    color: var(--color-gold);
+    font-weight: 500;
+  }
+  li[aria-current="date"][data-open] .day-hours {
+    color: var(--color-gold-soft);
+  }
+</style>
