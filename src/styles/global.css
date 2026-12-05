@@ -122,9 +122,12 @@
     transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
     cursor: pointer;
   }
-  .btn-primary:hover {
-    box-shadow: var(--shadow-glow);
-    transform: translateY(-1px);
+  /* Hover only for a real pointer: on touch it stays stuck after a tap. */
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-1px);
+    }
   }
   .btn-primary:disabled {
     opacity: 0.6;
@@ -147,12 +150,30 @@
     letter-spacing: 0.22em;
     text-transform: uppercase;
     border-radius: var(--radius-sm);
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition: transform 0.16s ease-out, border-color 0.2s ease, color 0.2s ease;
     cursor: pointer;
   }
-  .btn-ghost:hover {
-    border-color: var(--color-gold);
-    color: var(--color-gold-soft);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-ghost:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold-soft);
+    }
+  }
+  /* Press feedback replaces the browser's grey tap flash. */
+  .btn-primary,
+  .btn-ghost {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .btn-primary:not(:disabled):active,
+  .btn-ghost:active {
+    transform: scale(0.97);
+  }
+
+  /* In-page links must not land underneath the floating menu button. */
+  section#about,
+  section#hours {
+    scroll-margin-top: 4rem;
   }
 
   .field-input {

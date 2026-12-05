@@ -12,9 +12,16 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  hideWhatsAppOnPhones?: boolean;
 }
 
-const { title, description, image = "/images/og.png", noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  image = "/images/og.png",
+  noindex = false,
+  hideWhatsAppOnPhones = false,
+} = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 const desc = description ?? t("hero.subtitle");
@@ -129,7 +136,7 @@ const jsonLd = {
     <FloatingLanguage locale={locale} />
     <main><slot /></main>
     <Footer locale={locale} />
-    <WhatsAppFloat />
+    <WhatsAppFloat hideOnPhones={hideWhatsAppOnPhones} />
     <script>
       import { initOpenStatus } from "@/lib/open-status-dom";
       initOpenStatus();

@@ -17,8 +17,9 @@ async function openForm(page: Page, local = TUESDAY_NOON, locale = "en"): Promis
   });
   await page.clock.setFixedTime(bangkok(local));
   await page.goto(`/${locale}/booking/`);
-  // The form is a React island: wait until it is interactive.
-  await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+  // The form is a React island. Hydration alone is too early: the date and times
+  // are filled in afterwards, and only then is the button enabled.
+  await expect(page.locator("form button[type='submit']")).toBeEnabled();
   return opened;
 }
 
